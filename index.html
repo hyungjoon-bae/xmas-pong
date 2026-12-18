@@ -2,180 +2,390 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#10251f">
-<title>🎄 홀리데이 탁구 토너먼트</title>
+<title>🎄 크리스마스 핑퐁 토너먼트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#071b18;--panel:#102d27;--panel2:#163b32;--line:#2d6653;--mint:#9df5c8;--red:#ff6b78;--gold:#ffd98a;--muted:#b7d0c5}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 50% -20%,#315c48 0,#102b25 42%,#071b18 100%);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(2px 2px at 80px 120px,#fff 98%,transparent),radial-gradient(3px 3px at 150px 70px,#fff 98%,transparent);background-size:190px 170px;animation:snow 12s linear infinite}
-@keyframes snow{to{background-position:0 340px}}
-main{width:min(760px,100%);margin:auto;padding:18px 14px 48px;position:relative}
-.brand{display:flex;align-items:center;gap:11px;font-weight:950;font-size:21px;margin:5px 0 18px;letter-spacing:-.5px}
-.logo{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e7fff0,#8de8b5);color:#0c3829;font-size:25px;box-shadow:0 0 22px #9df5c877}
-.season{margin-left:auto;color:var(--gold);font-size:11px;letter-spacing:2px}
-.card{background:linear-gradient(145deg,#15382fef,#0d2824f5);border:1px solid #39745c;border-radius:22px;padding:18px;margin:13px 0;box-shadow:0 14px 38px #0005, inset 0 1px #ffffff12}
-h1{font-size:25px;margin:5px 0 8px;letter-spacing:-.7px}h2{font-size:18px;margin:0 0 13px}.muted{color:var(--muted);font-size:13px;line-height:1.55}.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:2px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-input{width:100%;padding:15px 14px;border-radius:13px;border:1px solid #477760;background:#071f1b;color:#fff;font-size:16px;margin:7px 0;outline:none}
-button{border:0;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:900;background:linear-gradient(135deg,#c8ffe0,#74e7a7);color:#0b3024;cursor:pointer;box-shadow:0 5px 18px #0003}
-button.secondary{background:linear-gradient(135deg,#8b2739,#c94b57);color:#fff}button.ghost{background:#24483d;color:#eafff2;border:1px solid #477760}button:disabled{opacity:.35;cursor:not-allowed}
-.stack{display:grid;gap:9px}.hidden{display:none!important}
-.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.player{background:#0a241f;border:1px solid #2d5b49;border-radius:13px;padding:10px;font-size:14px;display:flex;gap:8px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:#8cf0b8;box-shadow:0 0 8px #8cf0b8}.dot.off{background:#788b82}
-.pill{font-size:11px;color:#123627;background:var(--gold);padding:5px 9px;border-radius:99px;font-weight:950}.notice{padding:12px;border-radius:13px;background:#0a241f;color:#e4f6ec;font-size:13px;margin-top:10px;border:1px solid #285541}
-.progress{height:8px;background:#071d19;border-radius:99px;overflow:hidden;margin:10px 0}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#ff7782,#ffe0a0,#8df0b6);transition:width .3s}
-.arena{background:radial-gradient(ellipse at center,#164a3c,#071b18 75%);border:2px solid #6ca17b;border-radius:18px;padding:8px;touch-action:none;position:relative;box-shadow:inset 0 0 35px #8fffc018,0 0 24px #8fffc014}
-canvas{width:100%;display:block;aspect-ratio:1.65/1;border-radius:11px;touch-action:none}
-.score{font-size:31px;font-weight:950;text-align:center;letter-spacing:7px;margin:0 0 8px;color:#fff}.score span{color:var(--gold)}
-.tag{font-size:12px;color:var(--gold);font-weight:900}.matchrow{display:flex;align-items:center;gap:8px;padding:10px;background:#0b251f;border:1px solid #244e3e;border-radius:12px;margin:7px 0;font-size:13px}.matchrow b{flex:1}.rank{font-size:19px;width:32px}
-.snowflake{position:fixed;top:-20px;color:#fff;opacity:.55;pointer-events:none;animation:fall 12s linear infinite;font-size:16px}
-@keyframes fall{to{transform:translateY(110vh) rotate(240deg)}}
-.hero{padding:8px 0 12px}.hero h1{font-size:27px}.hero .subtitle{color:#c8e2d4}
-.practice-score{font-size:24px;text-align:center;font-weight:950;color:var(--gold);margin:7px}
-@media(max-width:420px){main{padding:13px 11px 35px}.card{padding:15px}.players{gap:6px}.player{padding:9px;font-size:13px}.season{font-size:9px}}
+:root{--red:#d62839;--green:#1f8a5b;--gold:#ffd166;--ink:#f6f3ea;--glass:rgba(255,255,255,.09);--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(ellipse at 50% -10%,#1d4e89 0,#0a1a3a 45%,#06210f 100%) fixed;color:var(--ink);font-family:"Jua",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));overflow-x:hidden}
+.wrap{max-width:560px;margin:0 auto;position:relative;z-index:2}
+h1{font-family:"Mountains of Christmas","Jua",cursive;font-size:32px;text-align:center;margin:6px 0 14px;color:#fff;text-shadow:0 0 12px rgba(255,209,102,.7),0 2px 0 var(--red)}
+h1 small{display:block;font-size:17px;color:var(--gold);font-family:"Jua",sans-serif;text-shadow:none}
+.card{background:var(--glass);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.note{background:rgba(214,40,57,.25);border:1px solid var(--red);border-radius:14px;padding:10px 12px;margin:10px 0;font-size:15px}
+input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:#fff;margin-bottom:10px;outline:none}
+input:focus{border-color:var(--gold)}
+button{font:inherit;font-size:17px;padding:12px 16px;border:0;border-radius:14px;background:linear-gradient(#ef4a5b,var(--red));color:#fff;box-shadow:0 3px 0 #8d1624,0 6px 14px rgba(0,0,0,.3);margin:6px 6px 0 0}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #8d1624}
+button.g{background:linear-gradient(#35b17f,var(--green));box-shadow:0 3px 0 #135a3a,0 6px 14px rgba(0,0,0,.3)}
+button.s{background:linear-gradient(#ffe29a,var(--gold));color:#5a3b00;box-shadow:0 3px 0 #b88a1c,0 6px 14px rgba(0,0,0,.3)}
+button.sm{font-size:13px;padding:6px 10px;margin:4px 4px 0 0}button:disabled{opacity:.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two button{margin:0}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}.mut{color:#cfd8e3;font-size:14px}.hide{display:none!important}
+.big{font-family:"Mountains of Christmas","Jua",cursive;font-size:28px;text-align:center;margin:4px 0 8px;color:var(--gold)}
+.me{color:var(--gold)}
+canvas{width:100%;display:block;border-radius:18px;touch-action:none;border:2px solid rgba(255,209,102,.6);box-shadow:0 0 24px rgba(255,209,102,.25)}
+.flake{position:fixed;top:-20px;color:#fff;opacity:.8;pointer-events:none;z-index:1;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
 </style>
+<script>
+window.addEventListener('error',function(e){var d=document.getElementById('err');if(!d){d=document.createElement('div');d.id='err';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#7f1d1d;color:#fff;padding:10px;border-radius:10px;font-size:13px;word-break:break-all';(document.body||document.documentElement).appendChild(d)}d.textContent='오류: '+e.message+(e.filename?' ('+e.filename.split('/').pop()+':'+e.lineno+')':'')});
+</script>
 </head>
 <body>
-<div class="snowflake" style="left:8%;animation-delay:-2s">❄</div><div class="snowflake" style="left:32%;animation-delay:-8s;font-size:12px">✦</div><div class="snowflake" style="left:71%;animation-delay:-5s">❄</div><div class="snowflake" style="left:91%;animation-delay:-10s;font-size:12px">✧</div>
-<main>
-<div class="brand"><div class="logo">🏓</div> 홀리데이 탁구 토너먼트 <span class="season">MERRY MATCH</span></div>
-<section id="home" class="card">
-<div class="hero"><div class="eyebrow">✦ WINTER PONG CLUB ✦</div><h1>겨울밤의 탁구 한판! 🎄</h1><p class="subtitle">친구들과 모여 실시간 대결을 즐기고, 오늘의 탁구왕을 뽑아보세요.</p></div>
-<div class="stack">
-<input id="name" maxlength="14" placeholder="내 이름 입력" autocomplete="nickname">
-<button id="create">🎁 새 게임방 만들기 (방장)</button>
-<div class="muted">초대받은 참가자는 방 코드를 입력해 주세요.</div>
-<input id="roomCode" maxlength="6" placeholder="방 코드 6자리">
-<button class="ghost" id="join">게임방 참가하기</button>
-<button class="secondary" id="practiceBtn">🤖 AI와 연습하기</button>
-</div><div id="homeError" class="notice hidden"></div>
-</section>
-<section id="lobby" class="card hidden">
-<div class="row"><div><div class="muted">게임방 코드</div><h1 id="codeText" style="letter-spacing:3px"></h1></div><span class="pill" id="role">참가자</span></div>
-<div class="row"><b>참가자 현황</b><b id="count">0 / 10명</b></div><div class="progress"><i id="bar" style="width:0%"></i></div>
-<div id="players" class="players"></div>
-<div id="lobbyNotice" class="notice">참가자가 모이면 방장이 시작할 수 있어요.</div>
-<div class="stack" style="margin-top:13px"><button id="share">💌 카카오톡 / 링크로 초대하기</button><button id="start" disabled>방장만 시작할 수 있어요</button></div>
-</section>
-<section id="game" class="hidden">
-<div class="card">
-<div class="row"><div><div class="muted">현재 경기</div><h1 id="matchTitle">대진 대기</h1></div><span class="pill" id="spectatorTag">관전 중</span></div>
-<div id="versus" class="row" style="margin:10px 0 4px"><b>선수 A</b><span class="muted">VS</span><b>선수 B</b></div>
-<div class="score"><span id="scoreA">0</span> : <span id="scoreB">0</span></div>
-<div class="arena"><canvas id="pong" width="900" height="545"></canvas></div>
-<p id="gameHint" class="muted" style="text-align:center;margin:10px 0 0">내 경기 차례가 되면 화면을 드래그해 패들을 움직이세요.</p>
-<div id="gameNotice" class="notice"></div>
-<button id="nextMatch" class="hidden" style="width:100%;margin-top:12px">다음 경기 시작</button>
-</div>
-<div class="card"><h2>🏆 순위 현황</h2><div id="standings" class="muted">경기 종료 후 순위가 표시됩니다.</div></div>
-<div class="card"><h2>📋 경기 진행</h2><div id="history" class="muted">대진표가 생성되면 경기가 표시됩니다.</div></div>
-</section>
-<section id="practice" class="hidden">
-<div class="card">
-<div class="row"><div><div class="eyebrow">PRACTICE MODE</div><h1>🤖 AI 트레이닝</h1></div><span class="pill">혼자 연습</span></div>
-<p class="muted">화면을 위아래로 드래그해 왼쪽 패들을 움직이세요. AI가 오른쪽에서 받아칩니다. 먼저 5점을 내면 승리!</p>
-<div class="practice-score"><span id="pScore">0 : 0</span></div>
-<div class="arena"><canvas id="practiceCanvas" width="900" height="545"></canvas></div>
-<div class="row" style="margin-top:12px"><button id="practiceReset" class="ghost">다시 시작</button><button id="practiceExit" class="secondary">나가기</button></div>
-<div id="practiceMessage" class="notice">준비되면 공이 움직여요!</div>
-</div>
-</section>
-</main>
-<script src="/socket.io/socket.io.js"></script>
-<script>
-const socket=io();let room=null,me=null,isAdmin=false,current=null,lastGame=null,history=[];
-const $=id=>document.getElementById(id);
-function show(id){["home","lobby","game","practice"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
-function err(s){$("homeError").textContent=s;$("homeError").classList.remove("hidden")}
-function saveIdentity(){localStorage.setItem("pongIdentity",JSON.stringify({code:room,name:me}));}
-function enter(data,name){room=data.code;me=name;isAdmin=data.admin;saveIdentity();$("codeText").textContent=room;$("role").textContent=isAdmin?"방장":"참가자";show("lobby");}
-$("create").onclick=()=>{const name=$("name").value.trim();if(!name)return err("이름을 입력해 주세요.");socket.emit("createRoom",{name},res=>{if(!res.ok)return err(res.error);enter(res,name);});};
-$("join").onclick=()=>{const name=$("name").value.trim(),code=$("roomCode").value.trim().toUpperCase();if(!name||!code)return err("이름과 방 코드를 입력해 주세요.");socket.emit("joinRoom",{name,code},res=>{if(!res.ok)return err(res.error);enter(res,name);});};
-$("share").onclick=async()=>{const url=location.origin+"/?room="+room;const text=`🏓 홀리데이 탁구 토너먼트 초대!\\n방 코드: ${room}\\n참가 링크: ${url}`;try{if(navigator.share)await navigator.share({title:"탁구 토너먼트 초대",text,url});else{await navigator.clipboard.writeText(text);alert("초대 링크가 복사됐어요. 카카오톡에 붙여넣으세요!");}}catch(e){}};
-$("start").onclick=()=>socket.emit("startTournament");
-$("nextMatch").onclick=()=>socket.emit("startNextMatch");
-socket.on("room",r=>{
- room=r.code;current=r.currentMatch;
- if(!r.started){
-  show("lobby");$("count").textContent=`${r.players.length} / 10명`;$("bar").style.width=(r.players.length*10)+"%";
-  $("players").innerHTML=r.players.map(p=>`<div class="player"><i class="dot ${p.online?"":"off"}"></i>${escapeHtml(p.name)} ${p.online?"":"(연결 끊김)"}</div>`).join("");
-  $("lobbyNotice").textContent=r.notice;
-  const can=isAdmin&&r.players.length>=1&&r.players.every(p=>p.online);
-  $("start").disabled=!can;$("start").textContent=can?`🏓 ${r.players.length}명으로 토너먼트 시작`:"방장만 시작할 수 있어요";
- }else{
-  show("game");$("role").textContent=isAdmin?"방장":"참가자";
-  $("nextMatch").classList.toggle("hidden",!isAdmin||!!r.currentMatch||r.finished);
-  $("nextMatch").disabled=!!r.currentMatch||r.finished;
-  $("nextMatch").textContent=r.finished?"토너먼트 종료":r.currentMatch?"경기 진행 중":"다음 경기 시작";
-  $("gameNotice").textContent=r.notice||"";
-  if(r.currentMatch){renderMatch(r.currentMatch);lastGame={ball:r.currentMatch.ball,score:r.currentMatch.score,paddles:r.currentMatch.paddles};drawGame();}
-  else{$("matchTitle").textContent=r.finished?"토너먼트 종료":"다음 경기 대기";$("versus").innerHTML="<b>다음 경기 준비 중</b>";$("spectatorTag").textContent="대기 중";$("scoreA").textContent="0";$("scoreB").textContent="0";drawGame();}
-  if(r.standings&&r.standings.length){$("standings").innerHTML=r.standings.map(p=>`<div class="matchrow"><span class="rank">${["🥇","🥈","🥉","4️⃣","5️⃣","6️⃣","7️⃣","8️⃣","9️⃣","🔟"][p.rank-1]}</span><b>${escapeHtml(p.name)}</b><span>${p.rank}위</span></div>`).join("");}
-  if(r.lastMatch){const key=r.lastMatch.label+r.lastMatch.winner+r.lastMatch.loser;if(!history.some(x=>x.key===key))history.unshift({key,...r.lastMatch});}
-  $("history").innerHTML=history.map(m=>`<div class="matchrow"><b>${escapeHtml(m.label)}</b><span>${escapeHtml(m.winner)} 승리</span><span class="muted">${m.score.join(":")}</span></div>`).join("")||"아직 완료된 경기가 없습니다.";
- }
-});
-socket.on("game",g=>{lastGame=g;$("scoreA").textContent=g.score[0];$("scoreB").textContent=g.score[1];drawGame();});
-function renderMatch(m){
- $("matchTitle").textContent=m.label;$("versus").innerHTML=`<b>${escapeHtml(m.players[0].name)}</b><span class="muted">VS</span><b>${escapeHtml(m.players[1].name)}</b>`;
- const playing=m.players.some(p=>p.name===me);
- $("spectatorTag").textContent=playing?"🎮 내 경기":"👀 관전 중";
- $("gameHint").textContent=playing?"화면을 위아래로 드래그해 패들을 움직이세요.":"현재 경기를 관전하고 있어요.";
- $("scoreA").textContent=m.score[0];$("scoreB").textContent=m.score[1];
- if(m.ball)lastGame={ball:m.ball,score:m.score,paddles:m.paddles};
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function paintCourt(ctx,canvas,state){
- const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
- const grad=ctx.createRadialGradient(w/2,h/2,30,w/2,h/2,w*.7);grad.addColorStop(0,"#18513f");grad.addColorStop(1,"#061c18");ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
- ctx.strokeStyle="#b6e7c4";ctx.globalAlpha=.5;ctx.setLineDash([12,14]);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(w/2,15);ctx.lineTo(w/2,h-15);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
- const p=state?.paddles||[.5,.5];
- for(let i=0;i<2;i++){const x=i===0?52:w-67,y=p[i]*h;ctx.shadowColor=i===0?"#ff7782":"#a4f5c8";ctx.shadowBlur=25;ctx.fillStyle=i===0?"#ff8990":"#a5f5c9";ctx.beginPath();ctx.roundRect(x,y-66,15,132,8);ctx.fill();}
- ctx.shadowBlur=0;
- if(state?.ball){const b=state.ball,x=b.x*w,y=b.y*h;ctx.globalAlpha=.25;for(let i=5;i>0;i--){ctx.beginPath();ctx.arc(x-b.vx*w*i*.8,y-b.vy*h*i*.8,Math.max(2,12-i*1.6),0,Math.PI*2);ctx.fillStyle="#ffe6a6";ctx.fill();}ctx.globalAlpha=1;const glow=ctx.createRadialGradient(x-4,y-5,1,x,y,19);glow.addColorStop(0,"#fff");glow.addColorStop(.45,"#fff2bd");glow.addColorStop(1,"#f5a94c");ctx.shadowColor="#ffe4a0";ctx.shadowBlur=28;ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.fillStyle=glow;ctx.fill();ctx.shadowBlur=0;
- }else{ctx.fillStyle="#d4eadb";ctx.font="bold 25px system-ui";ctx.textAlign="center";ctx.fillText("MERRY PONG",w/2,h/2);}
-}
-const canvas=$("pong"),ctx=canvas.getContext("2d");let dragging=false;
-function drawGame(){paintCourt(ctx,canvas,lastGame);}
-function sendPaddle(e){if(!current)return;const idx=current.players.findIndex(p=>p.name===me);if(idx<0)return;const rect=canvas.getBoundingClientRect();socket.emit("paddle",{y:Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height))});}
-canvas.addEventListener("pointerdown",e=>{dragging=true;canvas.setPointerCapture(e.pointerId);sendPaddle(e);});
-canvas.addEventListener("pointermove",e=>{if(dragging)sendPaddle(e);});canvas.addEventListener("pointerup",()=>dragging=false);canvas.addEventListener("pointercancel",()=>dragging=false);
+<div class="wrap">
+<h1>🎄 크리스마스 핑퐁<small>술자리 토너먼트</small></h1>
+<div id="boot" class="note">⏳ 불러오는 중… 이 문구가 계속 보이면 예전 파일이 올라가 있거나 스크립트가 실행되지 않은 거예요.</div>
+<div id="msg" class="note hide"></div>
 
-// Local AI practice game. Left paddle is controlled by touch; the right paddle follows the ball.
-const pc=$("practiceCanvas"),pctx=pc.getContext("2d");let practice=null,practiceLoop=null,pDrag=false;
-function resetPractice(){
- practice={ball:{x:.5,y:.5,vx:.007,vy:(Math.random()-.5)*.008},paddles:[.5,.5],score:[0,0],trail:[],done:false};
- $("practiceMessage").textContent="시작! 공을 받아쳐 보세요."; $("pScore").textContent="0 : 0";
- if(practiceLoop)cancelAnimationFrame(practiceLoop);runPractice();
+<section id="home">
+  <div class="card">
+    <input id="nm" maxlength="8" placeholder="🎅 내 이름" autocomplete="off">
+    <input id="rc" maxlength="4" inputmode="numeric" placeholder="🔑 방 번호 (4자리)">
+    <div class="two"><button id="bj" class="g">입장하기</button><button id="bh">🎁 방 만들기</button></div>
+  </div>
+  <div class="card"><div class="mut">게임 전에 혼자 연습하고 싶다면</div><button id="bp" class="s">🤖 AI와 연습하기</button></div>
+</section>
+
+<section id="lobby" class="hide">
+  <div class="card"><div id="lt" class="big"></div><div id="ll"></div></div>
+  <div id="inv" class="card hide"><div class="mut">방 번호 <b id="code"></b> · 아래 버튼으로 링크를 카톡에 보내세요</div><button id="bshare" class="g">🔔 초대 링크 공유/복사</button></div>
+  <button id="bs" class="hide">🎄 게임 시작!</button>
+  <button id="bpl" class="s">🤖 AI와 연습하기</button>
+  <div id="lw" class="mut" style="margin-top:8px"></div>
+</section>
+
+<section id="match" class="hide">
+  <div id="mh" class="big"></div>
+  <canvas id="cv"></canvas>
+  <div id="mi" class="mut" style="text-align:center;margin-top:8px"></div>
+  <div id="pb" class="hide" style="text-align:center"><button id="pa" class="g">다시하기</button><button id="px" class="s">나가기</button></div>
+</section>
+
+<section id="board" class="hide">
+  <div id="bt" class="card"></div>
+  <div id="bm" class="card"></div>
+  <button id="bx" class="s sm hide">처음으로(로비) — 방장</button>
+</section>
+<div class="mut" style="text-align:center;margin-top:14px">v3 · 🎄</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" crossorigin="anonymous"></script>
+<script>
+document.getElementById('boot').style.display='none';
+const MAXN=10,MINN=5,WIN=5,W=600,H=400,PH=70,PW=12,R=9,BASE=320,GROW=1.03,CAP=1000;
+const $=id=>document.getElementById(id);
+const rnd=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const clamp=v=>Math.max(PH/2,Math.min(H-PH/2,v));
+function div(c,t){const d=document.createElement('div');if(c)d.className=c;if(t!=null)d.textContent=t;return d}
+function say(t){const m=$('msg');m.textContent=t;m.classList.toggle('hide',!t)}
+function show(id){['home','lobby','match','board'].forEach(x=>$(x).classList.toggle('hide',x!==id))}
+try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
+(function(){const f=['❄','❅','❆','✦'];for(let i=0;i<26;i++){const s=document.createElement('span');s.className='flake';s.textContent=f[i%4];
+  s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*14)+'px';s.style.animationDuration=(8+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*14)+'s';document.body.appendChild(s)}})();
+
+/* ================= 물리/게임 ================= */
+class Sim{
+  constructor(a,b,ai){this.a=a;this.b=b;this.ai=ai;this.pa=H/2;this.pb=H/2;this.sc=[0,0];this.stage='wait';this.pause=0;this.err=0;this.cd=0;this.reset(1)}
+  reset(d){this.x=W/2;this.y=H/2;this.sp=BASE;this.vx=d*BASE;this.vy=(Math.random()-.5)*180}
+  step(dt,t,ia,ib){
+    if(ia!=null)this.pa=clamp(ia);
+    if(this.ai){const tg=this.vx>0?this.y+this.err:H/2,m=340*dt;this.pb=clamp(this.pb+Math.max(-m,Math.min(m,tg-this.pb)))}
+    else if(ib!=null)this.pb=clamp(ib);
+    if(this.stage==='count'&&t>=this.cd)this.stage='play';
+    if(this.stage!=='play'||t<this.pause)return -1;
+    this.x+=this.vx*dt;this.y+=this.vy*dt;
+    if(this.y<R){this.y=R;this.vy=Math.abs(this.vy)}if(this.y>H-R){this.y=H-R;this.vy=-Math.abs(this.vy)}
+    const hit=(py,left)=>{this.sp=Math.min(CAP,this.sp*GROW);const ang=(this.y-py)/(PH/2)*.9;
+      this.vx=(left?1:-1)*this.sp*Math.cos(ang);this.vy=this.sp*Math.sin(ang);this.err=(Math.random()-.5)*PH*1.2;this.hitT=1};
+    if(this.vx<0&&this.x-R<=30&&this.x>8&&Math.abs(this.y-this.pa)<=PH/2+R){this.x=30+R;hit(this.pa,true)}
+    if(this.vx>0&&this.x+R>=W-30&&this.x<W-8&&Math.abs(this.y-this.pb)<=PH/2+R){this.x=W-30-R;hit(this.pb,false)}
+    let s=-1;if(this.x<-R)s=1;if(this.x>W+R)s=0;
+    if(s>=0){this.sc[s]++;if(this.sc[s]>=WIN){this.stage='over';return s}this.reset(s===0?1:-1);this.pause=t+1000}
+    return -1;
+  }
+  state(t){return{m:this.id,px:this.x,py:this.y,pa:this.pa,pb:this.pb,sa:this.sc[0],sb:this.sc[1],st:this.stage,cd:Math.max(0,Math.ceil((this.cd-t)/1000)),sp:this.sp}}
 }
-function runPractice(){
- if(!practice)return;
- const s=practice,b=s.ball;
- if(!s.done){
-  b.x+=b.vx;b.y+=b.vy;if(b.y<.025||b.y>.975){b.y=Math.max(.025,Math.min(.975,b.y));b.vy*=-1;}
-  // AI reaction is deliberately imperfect and becomes a little stronger as the rally continues.
-  const target=b.x>.42?b.y:.5;s.paddles[1]+=(target-s.paddles[1])*.075;
-  if(b.x<.075&&b.vx<0){if(Math.abs(b.y-s.paddles[0])<.14){b.x=.075;b.vx=Math.min(.022,Math.abs(b.vx)*1.1);b.vy+=(b.y-s.paddles[0])*.018;}else{point(1);}}
-  if(b.x>.925&&b.vx>0){if(Math.abs(b.y-s.paddles[1])<.14){b.x=.925;b.vx=-Math.min(.022,Math.abs(b.vx)*1.08);b.vy+=(b.y-s.paddles[1])*.018;}else{point(0);}}
-  b.vy=Math.max(-.018,Math.min(.018,b.vy));s.trail.push({x:b.x,y:b.y});if(s.trail.length>8)s.trail.shift();
- }
- paintCourt(pctx,pc,s);practiceLoop=requestAnimationFrame(runPractice);
+
+/* ================= 토너먼트 구조 (5~10명 → 1~5위) ================= */
+/*T0*/
+function pairUp(b){
+  let order=rnd(b.alive),bye=null;
+  if(order.length%2){const c=order.filter(x=>!b.hadBye.includes(x)),p=(c.length?c:order)[0];bye=p;order=order.filter(x=>x!==p)}
+  return{order,bye};
 }
-function point(who){
- const s=practice;s.score[who]++;$("pScore").textContent=`${s.score[0]} : ${s.score[1]}`;
- if(s.score[who]>=5){s.done=true;$("practiceMessage").textContent=who===0?"🎉 연습 승리! 멋져요!":"🤖 AI 승리! 다시 도전해 보세요.";return;}
- s.ball={x:.5,y:.5,vx:(who===0?-.008:.008),vy:(Math.random()-.5)*.008};
+function nextRound(g){
+  const round=g.round+1,ms=[],byes=[];
+  const brs=g.brs.map(b=>({...b,hadBye:[...b.hadBye]}));
+  brs.forEach(b=>{
+    const{order,bye}=pairUp(b);b.byeNow=bye;if(bye){byes.push(bye);b.hadBye.push(bye)}
+    const fin=b.alive.length===2;
+    for(let i=0;i<order.length;i+=2)ms.push({id:'r'+round+'m'+ms.length,a:order[i],b:order[i+1],br:b.id,kind:fin?'final':'play'});
+  });
+  return{...g,phase:'play',round,matches:ms,byes,brs};
 }
-function practiceMove(e){if(!practice||practice.done)return;const r=pc.getBoundingClientRect();practice.paddles[0]=Math.max(.08,Math.min(.92,(e.clientY-r.top)/r.height));}
-pc.addEventListener("pointerdown",e=>{pDrag=true;pc.setPointerCapture(e.pointerId);practiceMove(e);});
-pc.addEventListener("pointermove",e=>{if(pDrag)practiceMove(e);});pc.addEventListener("pointerup",()=>pDrag=false);pc.addEventListener("pointercancel",()=>pDrag=false);
-$("practiceBtn").onclick=()=>{show("practice");resetPractice();};
-$("practiceReset").onclick=resetPractice;
-$("practiceExit").onclick=()=>{if(practiceLoop)cancelAnimationFrame(practiceLoop);show("home");};
-const params=new URLSearchParams(location.search);if(params.get("room"))$("roomCode").value=params.get("room").toUpperCase();
-const saved=localStorage.getItem("pongIdentity");
-if(saved){try{const x=JSON.parse(saved);if(x.code&&x.name){socket.on("connect",()=>socket.emit("rejoinRoom",x,res=>{if(res.ok)enter(res,x.name);}));}}catch(e){}}
-drawGame();
+function newGame(names){return nextRound({phase:'play',round:0,matches:[],byes:[],ranks:{},brs:[{id:'main',main:true,lo:1,alive:rnd(names),hadBye:[]}]})}
+function advance(g,res){
+  const ranks={...g.ranks},nb=[];
+  g.brs.forEach(b=>{
+    const ms=g.matches.filter(m=>m.br===b.id);
+    const w=ms.map(m=>res[m.id].winner),l=ms.map(m=>res[m.id].winner===m.a?m.b:m.a);
+    const set=(n,r)=>{if(r<=5)ranks[n]=r};
+    if(b.alive.length===2){set(w[0],b.lo);set(l[0],b.lo+1);return}
+    const alive=[...w,...(b.byeNow?[b.byeNow]:[])];
+    nb.push({id:b.id,main:b.main,lo:b.lo,alive,hadBye:b.hadBye});
+    if(b.main&&l.length){
+      const lo=alive.length+1;
+      if(lo<=5){if(l.length===1)set(l[0],lo);else nb.push({id:'c'+g.round+'_'+lo,main:false,lo,alive:l,hadBye:[]})}
+    }
+  });
+  if(!nb.length)return{...g,phase:'done',ranks,matches:g.matches};
+  return nextRound({...g,ranks,brs:nb});
+}
+/*T1*/
+function matchLabel(m,g){
+  const b=g.brs.find(x=>x.id===m.br);if(!b)return '';
+  if(b.main)return m.kind==='final'?'🏆 결승':'본선';
+  return b.lo===5?'🥉 5위 결정':'🥉 '+b.lo+'·'+(b.lo+1)+'위 결정';
+}
+function rankText(g,n){const r=g.ranks[n];return r?(['','🥇 1위','🥈 2위','🥉 3위','4위','5위'][r]):'6위 이하'}
+
+/* ================= 그리기 (크리스마스) ================= */
+const cv=$('cv'),cx=cv.getContext('2d');cv.width=W*2;cv.height=H*2;
+let my=H/2,gs=null,myRole='a',names=['',''],overText='',ld=0,drawRaf=0;
+function setY(e){const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;my=clamp((t.clientY-r.top)/r.height*H)}
+cv.addEventListener('pointermove',setY);cv.addEventListener('pointerdown',setY);
+cv.addEventListener('touchmove',e=>{e.preventDefault();setY(e)},{passive:false});
+const stars=Array.from({length:40},()=>({x:Math.random()*W,y:Math.random()*H*.6,p:Math.random()*6}));
+const flakes=Array.from({length:45},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2,v:18+Math.random()*28,d:Math.random()*6}));
+const treeX=[26,70,W-70,W-26];
+const LC=['#ff4d5a','#ffd166','#4ade80','#60a5fa'];
+const candy=(()=>{const c=document.createElement('canvas');c.width=c.height=14;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,14,14);g.fillStyle='#e53935';g.beginPath();g.moveTo(0,7);g.lineTo(7,0);g.lineTo(14,0);g.lineTo(0,14);g.fill();g.beginPath();g.moveTo(14,7);g.lineTo(7,14);g.lineTo(14,14);g.fill();return c})();
+let disp,trail,parts;
+function resetFx(){disp={x:W/2,y:H/2,o:H/2,sa:0,sb:0,init:false};trail=[];parts=[]}
+resetFx();
+function star(x,y,r,rot){cx.beginPath();for(let i=0;i<8;i++){const a=rot+i*Math.PI/4,rr=i%2?r*.28:r;cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}cx.closePath();cx.fill()}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+function paddle(x,y,gold){
+  cx.save();cx.shadowColor=gold;cx.shadowBlur=10;rr(x,y-PH/2,PW,PH,6);cx.fillStyle=cx.createPattern(candy,'repeat');cx.fill();
+  cx.shadowBlur=0;cx.lineWidth=1.5;cx.strokeStyle='#ffd166';cx.stroke();cx.restore();
+}
+function burst(x,y){const cs=['#ff4d5a','#ffd166','#4ade80','#ffffff','#60a5fa'];for(let i=0;i<40;i++){const a=Math.random()*6.28,s=60+Math.random()*220;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,l:1,c:cs[i%5],r:2+Math.random()*3,star:i%4===0})}}
+function draw(t){
+  const dt=Math.min(.05,(t-ld)/1000);ld=t;cx.setTransform(2,0,0,2,0,0);
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#071632');g.addColorStop(.65,'#0e3a3a');g.addColorStop(1,'#15572f');
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.fillStyle='#fff';stars.forEach(s=>{cx.globalAlpha=.35+.45*Math.abs(Math.sin(t/700+s.p));cx.fillRect(s.x,s.y,1.6,1.6)});cx.globalAlpha=1;
+  treeX.forEach((x,i)=>{for(let k=0;k<3;k++){cx.fillStyle=k%2?'#0d4a2c':'#0b3d27';cx.beginPath();cx.moveTo(x,H-70+k*17);cx.lineTo(x-26+k*3,H-40+k*17);cx.lineTo(x+26-k*3,H-40+k*17);cx.fill()}
+    cx.fillStyle=LC[(i+Math.floor(t/500))%4];cx.beginPath();cx.arc(x,H-76,3,0,7);cx.fill()});
+  cx.fillStyle='#f1f5f9';cx.fillRect(0,H-12,W,12);
+  for(let y=10;y<H-14;y+=26){const k=Math.floor(y/26);cx.fillStyle=LC[k%4];cx.globalAlpha=.45+.5*Math.abs(Math.sin(t/260+k));cx.shadowColor=LC[k%4];cx.shadowBlur=8;cx.beginPath();cx.arc(W/2,y,3.4,0,7);cx.fill()}
+  cx.shadowBlur=0;cx.globalAlpha=1;
+  cx.fillStyle='#fff';flakes.forEach(f=>{f.y+=f.v*dt;f.x+=Math.sin(t/900+f.d)*12*dt;if(f.y>H){f.y=-4;f.x=Math.random()*W}cx.globalAlpha=.7;cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()});cx.globalAlpha=1;
+  cx.textAlign='center';
+  if(!gs){cx.fillStyle='#fff';cx.font='24px Jua,sans-serif';cx.fillText('상대를 기다리는 중… 🎁',W/2,H/2);return}
+  const f=1-Math.exp(-dt*25);
+  if(!disp.init){disp.x=gs.px;disp.y=gs.py;disp.o=myRole==='a'?gs.pb:gs.pa;disp.init=true}
+  if(Math.hypot(gs.px-disp.x,gs.py-disp.y)>120){disp.x=gs.px;disp.y=gs.py;trail=[]}
+  disp.x+=(gs.px-disp.x)*f;disp.y+=(gs.py-disp.y)*f;
+  const opp=myRole==='a'?gs.pb:gs.pa;disp.o+=(opp-disp.o)*f;
+  if(gs.sa+gs.sb>disp.sa+disp.sb)burst(gs.sa>disp.sa?W-8:8,disp.y);
+  disp.sa=gs.sa;disp.sb=gs.sb;
+  const pa=myRole==='a'?my:disp.o,pb=myRole==='b'?my:disp.o;
+  paddle(20,pa,'#ff4d5a');paddle(W-32,pb,'#4ade80');
+  const k=Math.min(1,Math.max(0,((gs.sp||BASE)-BASE)/(CAP-BASE))),hue=k*52,lit=55+k*20;
+  if(gs.st==='play'){trail.push({x:disp.x,y:disp.y});if(trail.length>10+k*18)trail.shift();
+    if(Math.random()<.6+k*.4)parts.push({x:disp.x,y:disp.y,vx:(Math.random()-.5)*60,vy:(Math.random()-.5)*60,l:.8,c:'#ffe9a8',r:1.6+Math.random()*2,star:true})}
+  trail.forEach((p,i)=>{const a=i/trail.length;cx.globalAlpha=a*.5;cx.fillStyle='hsl('+hue+',100%,'+lit+'%)';cx.beginPath();cx.arc(p.x,p.y,R*a*.9,0,7);cx.fill()});cx.globalAlpha=1;
+  parts=parts.filter(p=>p.l>0);parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.star?0:260)*dt;p.l-=dt*(p.star?1.6:.9);cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;if(p.star)star(p.x,p.y,p.r*2,t/200);else{cx.fillRect(p.x,p.y,p.r,p.r*1.6)}});cx.globalAlpha=1;
+  if(gs.st!=='wait'){
+    cx.save();cx.shadowColor='hsl('+hue+',100%,60%)';cx.shadowBlur=14+26*k;
+    cx.fillStyle='rgba(255,236,170,.9)';if(k>.15)star(disp.x,disp.y,R+7+10*k,t/260);
+    const rg=cx.createRadialGradient(disp.x-3,disp.y-3,1,disp.x,disp.y,R+1);rg.addColorStop(0,'#fff');rg.addColorStop(.35,'hsl('+hue+',95%,'+lit+'%)');rg.addColorStop(1,'hsl('+hue+',90%,32%)');
+    cx.fillStyle=rg;cx.beginPath();cx.arc(disp.x,disp.y,R,0,7);cx.fill();cx.restore();
+    cx.fillStyle='#ffd166';cx.fillRect(disp.x-2.5,disp.y-R-3,5,3.5);
+  }
+  cx.font='bold 46px "Mountains of Christmas",Jua,serif';cx.shadowBlur=10;
+  cx.shadowColor='#ff4d5a';cx.fillStyle='#fff';cx.fillText(gs.sa,W/2-62,52);cx.shadowColor='#4ade80';cx.fillText(gs.sb,W/2+62,52);cx.shadowBlur=0;
+  cx.font='14px Jua,sans-serif';cx.fillStyle='#ffd1d6';cx.textAlign='left';cx.fillText(names[0],42,22);cx.fillStyle='#c6f6d5';cx.textAlign='right';cx.fillText(names[1],W-42,22);cx.textAlign='center';
+  cx.fillStyle='#fff';
+  if(gs.st==='wait'){cx.font='22px Jua,sans-serif';cx.fillText('상대 접속 확인 중… 🎁',W/2,H/2+60)}
+  if(gs.st==='count'){cx.font='bold 90px "Mountains of Christmas",Jua,serif';cx.shadowColor='#ffd166';cx.shadowBlur=20;cx.fillText(gs.cd||'GO!',W/2,H/2+60);cx.shadowBlur=0}
+  if(gs.st==='over'){cx.font='bold 38px Jua,sans-serif';cx.shadowColor='#ffd166';cx.shadowBlur=16;cx.fillText(overText||'경기 종료! 🎉',W/2,H/2+10);cx.shadowBlur=0}
+}
+function drawLoop(t){draw(t||performance.now());drawRaf=requestAnimationFrame(drawLoop)}
+
+/* ================= 연습모드 ================= */
+let mode='',pr=null,prT=0,prRaf=0;
+function startPractice(){
+  mode='practice';cancelAnimationFrame(prRaf);cancelAnimationFrame(drawRaf);resetFx();overText='';myRole='a';names=['나','AI 🤖'];
+  show('match');$('pb').classList.remove('hide');
+  pr=new Sim('나','AI',true);pr.stage='count';pr.cd=performance.now()+2500;gs=null;
+  $('mh').textContent='나 vs AI 🤖';$('mi').textContent='화면을 위아래로 드래그 · 5점 먼저 내면 승리 · 공은 점점 빨라져요';
+  prT=performance.now();drawRaf=requestAnimationFrame(drawLoop);prRaf=requestAnimationFrame(prLoop);
+}
+function prLoop(t){
+  prRaf=requestAnimationFrame(prLoop);
+  const dt=Math.min(.05,(t-prT)/1000);prT=t;
+  const w=pr.step(dt,t,my,null);
+  if(w>=0)overText=w===0?'🎉 승리!':'😵 패배…';
+  gs=pr.state(t);
+}
+function leavePractice(){mode='';cancelAnimationFrame(prRaf);cancelAnimationFrame(drawRaf);$('pb').classList.add('hide');gs=null;render()}
+$('bp').onclick=startPractice;$('bpl').onclick=startPractice;$('pa').onclick=startPractice;$('px').onclick=leavePractice;
+
+/* ================= 네트워크 ================= */
+let role=null,peer=null,hostConn=null,conns={},inputs={},ready={},sims={},me=null,roomCode='';
+let players=[],game=null,results={},live={},cur=null,hb=0,hl=0,lastNet=0,lastLive=0;
+var roomTo;
+const hasPeer=()=>typeof Peer!=='undefined';
+const PO={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'}]}};
+const ERRHINT=' — https 주소를 크롬/사파리로 직접 열어야 해요 (카톡 안에서는 안 돼요).';
+
+$('bh').onclick=()=>{
+  const n=$('nm').value.trim();if(!n)return say('이름을 입력하세요');if(!hasPeer())return say('인터넷 연결을 확인하세요');
+  me=n;try{localStorage.setItem('pongname',n)}catch(e){}say('방 만드는 중… (최대 10초)');clearTimeout(roomTo);roomTo=setTimeout(()=>{if(role!=='host')say('방을 만들지 못했어요. 연결 서버 응답이 없어요. 와이파이↔데이터를 바꾸고, 크롬/사파리로 연 건지 확인한 뒤 새로고침해서 다시 눌러보세요.')},12000);makeRoom();
+};
+function makeRoom(){
+  roomCode=String(Math.floor(1000+Math.random()*9000));
+  try{peer=new Peer('xmaspong-'+roomCode,PO)}catch(e){say('연결 오류: '+e.message+ERRHINT);return}
+  peer.on('open',()=>{role='host';players=[me];$('code').textContent=roomCode;$('inv').classList.remove('hide');say('');hl=performance.now();requestAnimationFrame(hostLoop);render()});
+  peer.on('connection',onConn);
+  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();makeRoom()}else say('연결 오류: '+e.type+' '+(e.message||''))});
+  peer.on('disconnected',()=>say('연결 서버와 끊겼어요. 새로고침 후 다시 만들어주세요.'));
+}
+$('bj').onclick=()=>{
+  const n=$('nm').value.trim(),c=$('rc').value.trim();
+  if(!n||c.length!==4)return say('이름과 4자리 방 번호를 입력하세요');if(!hasPeer())return say('인터넷 연결을 확인하세요');
+  me=n;say('접속 중…');try{localStorage.setItem('pongname',n)}catch(e){}
+  try{peer=new Peer(undefined,PO)}catch(e){say('연결 오류: '+e.message+ERRHINT);return}
+  peer.on('open',()=>{
+    hostConn=peer.connect('xmaspong-'+c,{reliable:true});
+    const to=setTimeout(()=>say('방을 찾을 수 없어요. 번호를 확인하세요.'),10000);
+    hostConn.on('open',()=>{clearTimeout(to);hostConn.send({t:'join',name:n})});
+    hostConn.on('data',clientMsg);
+    hostConn.on('close',()=>say('연결이 끊겼어요. 새로고침 후 같은 이름으로 다시 입장하면 이어서 할 수 있어요.'));
+  });
+  peer.on('error',e=>say(e.type==='peer-unavailable'?'방을 찾을 수 없어요. 번호를 확인하세요.':'연결 오류: '+e.type));
+};
+try{const h=location.hash.replace('#','');if(/^\d{4}$/.test(h))$('rc').value=h;const s=localStorage.getItem('pongname');if(s)$('nm').value=s}catch(e){}
+$('bshare').onclick=async()=>{
+  const url=location.href.split('#')[0]+'#'+roomCode,text='🎄 크리스마스 핑퐁 토너먼트! 링크 열고 이름 입력 → 입장하기 (방 번호 '+roomCode+')';
+  try{if(navigator.share){await navigator.share({title:'크리스마스 핑퐁',text,url});return}}catch(e){}
+  try{await navigator.clipboard.writeText(text+'\n'+url);say('복사했어요! 카톡에 붙여넣으세요.')}catch(e){say(url)}
+};
+function clientMsg(d){
+  if(d.t==='err'){say(d.msg);return}
+  if(d.t==='lobby'){role='client';say('');players=d.players}
+  if(d.t==='game'){game=d.game;results=d.results||{}}
+  if(d.t==='s'){if(cur&&d.m===cur.id)gs=d}
+  if(d.t==='live')live=d.live;
+  render();
+}
+function send(c,m){try{c&&c.open&&c.send(m)}catch(e){}}
+function bcast(m){for(const n in conns)send(conns[n],m)}
+const bLobby=()=>{bcast({t:'lobby',players});render()};
+const bGame=()=>{bcast({t:'game',game,results});render()};
+function onConn(c){
+  c.on('data',d=>{
+    if(d.t==='join'){
+      const n=String(d.name||'').trim().slice(0,8);if(!n)return;
+      if((conns[n]&&conns[n].open&&conns[n]!==c)||n===me){send(c,{t:'err',msg:'이미 쓰는 이름이에요. 다른 이름으로 입장하세요.'});return}
+      if(!players.includes(n)){
+        if(game){send(c,{t:'err',msg:'이미 게임이 시작됐어요.'});return}
+        if(players.length>=MAXN){send(c,{t:'err',msg:'정원('+MAXN+'명)이 찼어요.'});return}
+        players.push(n)}
+      c._name=n;conns[n]=c;send(c,{t:'game',game,results});bLobby();
+    }else if(d.t==='p'&&c._name){ready[c._name]=true;inputs[c._name]=d.y*H}
+  });
+  c.on('close',()=>{if(c._name&&conns[c._name]===c){delete conns[c._name];if(!game){players=players.filter(x=>x!==c._name);bLobby()}}});
+}
+$('bs').onclick=()=>{
+  if(players.length<MINN)return;
+  results={};game=newGame(players);makeSims();bGame();
+};
+$('bx').onclick=()=>{game=null;results={};sims={};live={};bcast({t:'game',game:null,results:{}});bLobby()};
+function makeSims(){
+  sims={};ready={};live={};
+  game.matches.forEach(m=>{if(!results[m.id]){const s=new Sim(m.a,m.b,false);s.id=m.id;sims[m.id]=s}});
+}
+function finish(id,winner,sa,sb){
+  results[id]={winner,sa,sb};delete sims[id];
+  if(game.matches.every(m=>results[m.id])){game=advance(game,results);if(game.phase==='play')makeSims()}
+  bGame();
+}
+function hostLoop(t){
+  requestAnimationFrame(hostLoop);
+  const dt=Math.min(.05,(t-hl)/1000);hl=t;
+  const rd=n=>n===me||ready[n];
+  for(const id of Object.keys(sims)){
+    const s=sims[id];if(!s)continue;
+    if(s.stage==='wait'&&rd(s.a)&&rd(s.b)){s.stage='count';s.cd=t+3000}
+    const w=s.step(dt,t,s.a===me?my:inputs[s.a],s.b===me?my:inputs[s.b]);
+    const st=s.state(t);live[id]={sa:st.sa,sb:st.sb};
+    if(s.a===me||s.b===me)gs=st;
+    if(t-lastNet>50){send(conns[s.a],{t:'s',...st});send(conns[s.b],{t:'s',...st})}
+    if(w>=0){send(conns[s.a],{t:'s',...st});send(conns[s.b],{t:'s',...st});finish(id,w===0?s.a:s.b,s.sc[0],s.sc[1])}
+  }
+  if(t-lastNet>50)lastNet=t;
+  if(t-lastLive>500){lastLive=t;bcast({t:'live',live});if(!cur)renderBoard()}
+}
+
+/* ================= 화면 ================= */
+const AV=['🎅','🤶','🦌','⛄','🎄','🎁','🔔','⭐','🧝','🍪'];
+function render(){
+  if(mode==='practice'){if(role&&game&&game.phase==='play'){mode='';cancelAnimationFrame(prRaf);$('pb').classList.add('hide')}else return}
+  if(!role){show('home');return}
+  let mine=null;
+  if(game&&game.phase==='play')mine=game.matches.find(m=>!results[m.id]&&(m.a===me||m.b===me))||null;
+  if((mine&&mine.id)!==(cur&&cur.id)){stopMatch();if(mine)startMatch(mine)}
+  if(!game){
+    show('lobby');$('lt').textContent='🎄 참가자 '+players.length+' / '+MAXN;
+    const l=$('ll');l.textContent='';
+    players.forEach((n,i)=>{const r=div('row');r.appendChild(div(n===me?'me':'',AV[i%10]+' '+n+(n===me&&role==='host'?' (방장)':'')));r.appendChild(div('mut','✅'));l.appendChild(r)});
+    $('bs').classList.toggle('hide',role!=='host');$('bs').disabled=players.length<MINN;
+    $('bs').textContent='🎄 게임 시작! ('+players.length+'명 토너먼트)';
+    $('lw').textContent=players.length<MINN?'최소 '+MINN+'명이 모이면 방장이 시작할 수 있어요 ('+(MINN-players.length)+'명 더!)':(role==='host'?'다 모였으면 시작을 눌러주세요! 시작하면 새로 들어올 수 없어요.':'방장이 시작하길 기다리는 중… 그동안 AI와 연습해보세요 🤖');
+  }else if(mine)show('match');
+  else{show('board');renderBoard()}
+}
+function startMatch(m){
+  cur=m;gs=null;overText='';resetFx();myRole=m.a===me?'a':'b';names=[m.a,m.b];
+  $('mh').textContent=matchLabel(m,game)+' · '+m.a+' vs '+m.b;
+  $('mi').textContent=(myRole==='a'?'왼쪽':'오른쪽')+' 패들 · 화면을 위아래로 드래그';
+  $('pb').classList.add('hide');cancelAnimationFrame(drawRaf);drawRaf=requestAnimationFrame(drawLoop);
+  if(role==='client')hb=setInterval(()=>send(hostConn,{t:'p',y:my/H}),33);
+}
+function stopMatch(){clearInterval(hb);cancelAnimationFrame(drawRaf);cur=null}
+function renderBoard(){
+  if(!game||$('board').classList.contains('hide'))return;
+  const t=$('bt');t.textContent='';
+  if(game.phase==='done'){
+    t.appendChild(div('big','🏆 최종 순위'));
+    [...players].sort((a,b)=>(game.ranks[a]||9)-(game.ranks[b]||9)).forEach(n=>{
+      const r=div('row');r.appendChild(div(n===me?'me':'',n));r.appendChild(div('',rankText(game,n)));t.appendChild(r)});
+  }else{
+    t.appendChild(div('big',game.round+'라운드'));
+    const inG=game.matches.some(m=>m.a===me||m.b===me)||game.byes.includes(me);
+    let s=game.byes.includes(me)?'부전승! 이번 라운드는 쉬어요 😎':(inG?'상대를 기다리는 중…':'이번엔 쉬는 중! 응원하세요 📣');
+    if(game.ranks[me])s+=' — 내 순위 '+game.ranks[me]+'위';
+    t.appendChild(div('mut',s));
+  }
+  const b=$('bm');b.textContent='';b.appendChild(div('mut','대진표'));
+  game.matches.forEach(m=>{
+    const r=results[m.id],lv=live[m.id],row=div('row');
+    const left=div('');left.appendChild(div('mut',matchLabel(m,game)));left.appendChild(div('',m.a+' vs '+m.b));row.appendChild(left);
+    row.appendChild(div('mut',r?'🏁 '+r.winner+' 승 ('+r.sa+':'+r.sb+')':(lv?lv.sa+' : '+lv.sb:'대기')));
+    b.appendChild(row);
+    if(role==='host'&&!r)[m.a,m.b].forEach(n=>{const bt=document.createElement('button');bt.className='s sm';bt.textContent=n+' 승 처리';bt.onclick=()=>finish(m.id,n,0,0);b.appendChild(bt)});
+  });
+  if(game.byes.length)b.appendChild(div('mut','부전승: '+game.byes.join(', ')));
+  $('bx').classList.toggle('hide',role!=='host'||game.phase!=='done');
+}
 </script>
 </body>
 </html>
