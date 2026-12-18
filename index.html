@@ -71,13 +71,13 @@ window.addEventListener('error',function(e){var d=document.getElementById('err')
   <div id="bm" class="card"></div>
   <button id="bx" class="s sm hide">처음으로(로비) — 방장</button>
 </section>
-<div class="mut" style="text-align:center;margin-top:14px">v3 · 🎄</div>
+<div class="mut" style="text-align:center;margin-top:14px">v4 · 🎄</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" crossorigin="anonymous"></script>
 <script>
 document.getElementById('boot').style.display='none';
-const MAXN=10,MINN=5,WIN=5,W=600,H=400,PH=70,PW=12,R=9,BASE=320,GROW=1.03,CAP=1000;
+const MAXN=10,MINN=2,WIN=5,W=600,H=400,PH=70,PW=12,R=9,BASE=320,GROW=1.03,CAP=1000;
 const $=id=>document.getElementById(id);
 const rnd=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const clamp=v=>Math.max(PH/2,Math.min(H-PH/2,v));
