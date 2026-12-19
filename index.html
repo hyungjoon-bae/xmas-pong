@@ -77,7 +77,7 @@ window.addEventListener('error',function(e){var d=document.getElementById('err')
   <div id="bm" class="card"></div>
   <button id="bx" class="s sm hide">처음으로(로비) — 방장</button>
 </section>
-<div class="mut" style="text-align:center;margin-top:14px">v9 · 🎄</div>
+<div class="mut" style="text-align:center;margin-top:14px">v10 · 🎄</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js" crossorigin="anonymous"></script>
@@ -111,10 +111,11 @@ class Sim{
     if(this.vx<0&&this.x-R<=30&&this.x>8&&Math.abs(this.y-this.pa)<=PH/2+R){this.x=30+R;hit(this.pa,true)}
     if(this.vx>0&&this.x+R>=W-30&&this.x<W-8&&Math.abs(this.y-this.pb)<=PH/2+R){this.x=W-30-R;hit(this.pb,false)}
     let s=-1;if(this.x<-R)s=1;if(this.x>W+R)s=0;
+    if(s>=0&&this.ps){this.vx=0;this.vy=0;return -1}
     if(s>=0){this.sc[s]++;if(this.sc[s]>=WIN){this.stage='over';return s}this.reset(s===0?1:-1);this.pause=t+1000}
     return -1;
   }
-  state(t){return{m:this.id,px:this.x,py:this.y,pa:this.pa,pb:this.pb,sa:this.sc[0],sb:this.sc[1],st:this.stage,cd:Math.max(0,Math.ceil((this.cd-t)/1000)),sp:this.sp,h:this.hits,w:this.walls}}
+  state(t){const q=v=>Math.round(v*10)/10;return{m:this.id,px:q(this.x),py:q(this.y),pa:q(this.pa),pb:q(this.pb),vx:q(this.vx),vy:q(this.vy),pz:t<this.pause?1:0,sa:this.sc[0],sb:this.sc[1],st:this.stage,cd:Math.max(0,Math.ceil((this.cd-t)/1000)),sp:q(this.sp),h:this.hits,w:this.walls}}
 }
 
 /* ================= 토너먼트 구조 (5~10명 → 1~5위) ================= */
@@ -281,7 +282,7 @@ function draw(t){
   const f=1-Math.exp(-dt*25),oppPos=myRole==='a'?gs.pb:gs.pa;
   if(!disp.init){disp.x=gs.px;disp.y=gs.py;disp.o=oppPos;disp.init=true}
   if(Math.hypot(gs.px-disp.x,gs.py-disp.y)>120){disp.x=gs.px;disp.y=gs.py;trail=[]}
-  disp.x+=(gs.px-disp.x)*f;disp.y+=(gs.py-disp.y)*f;disp.o+=(oppPos-disp.o)*f;
+  disp.x=gs.px;disp.y=gs.py;disp.o+=(oppPos-disp.o)*(1-Math.exp(-dt*32));
   if(gs.sa+gs.sb>disp.sa+disp.sb){const e=mp(gs.sa>disp.sa?W:0,disp.y);burst(Math.max(10,Math.min(SW-10,e.x)),Math.max(10,Math.min(SH-10,e.y)))}
   disp.sa=gs.sa;disp.sb=gs.sb;
   const mine=myRole==='a'?gs.sa:gs.sb,opp=myRole==='a'?gs.sb:gs.sa;
@@ -319,7 +320,9 @@ function draw(t){
   if(gs.st==='over'){cx.font='bold 40px Jua,sans-serif';cx.shadowColor='#ffd166';cx.shadowBlur=16;cx.fillText(overText||'경기 종료! 🎉',SW/2,SH*.3);cx.shadowBlur=0}
 }
 function drawLoop(t){
-  draw(t||performance.now());
+  t=t||performance.now();
+  if(role==='client'&&cur&&srv&&cs&&srv.m===cur.id)csFrame(t);
+  draw(t);
   const sx=myRole==='a'?my:H-my;knob.style.left=(sx/SW*100)+'%';wheel.style.backgroundPosition=(-sx*1.6)+'px 0,0 0';
   drawRaf=requestAnimationFrame(drawLoop);
 }
@@ -516,11 +519,37 @@ $('bshare').onclick=async()=>{
   try{if(navigator.share){await navigator.share({title:'크리스마스 핑퐁',text,url});return}}catch(e){}
   try{await navigator.clipboard.writeText(text+'\n'+url);say('복사했어요! 카톡에 붙여넣으세요.')}catch(e){say(url)}
 };
+
+/* ---- 참가자 화면 예측 (렉 보정) ---- */
+let srv=null,cs=null,csT=0,owd=0,rtt=0,csWasPlay=false,pingT=0;
+function resetPredict(){srv=null;cs=null;csWasPlay=false}
+function startPing(){if(pingT)return;pingT=setInterval(()=>send(hostConn,{t:'pg',c:performance.now(),r:Math.round(rtt)}),1000);send(hostConn,{t:'pg',c:performance.now(),r:0})}
+function onSrv(d){
+  const t=performance.now();
+  if(!cs||cs.mid!==d.m){cs=new Sim('a','b',false);cs.ps=true;cs.mid=d.m;csT=t;csWasPlay=false}
+  srv=d;
+  if(d.st!=='play'||d.pz){cs.x=d.px;cs.y=d.py;cs.vx=d.vx||0;cs.vy=d.vy||0;cs.sp=d.sp;csWasPlay=false;return}
+  const tmp=new Sim('a','b',false);tmp.ps=true;tmp.stage='play';tmp.pause=0;
+  tmp.x=d.px;tmp.y=d.py;tmp.vx=d.vx;tmp.vy=d.vy;tmp.sp=d.sp;
+  tmp.pa=myRole==='a'?my:d.pa;tmp.pb=myRole==='b'?my:d.pb;
+  let L=owd;while(L>0){const h=Math.min(L,1/120);tmp.step(h,t,null,null);L-=h}
+  const e=Math.hypot(tmp.x-cs.x,tmp.y-cs.y);
+  if(!csWasPlay||e>140){cs.x=tmp.x;cs.y=tmp.y}
+  else{const k=e>45?.6:.3;cs.x+=(tmp.x-cs.x)*k;cs.y+=(tmp.y-cs.y)*k}
+  cs.vx=tmp.vx;cs.vy=tmp.vy;cs.sp=tmp.sp;csWasPlay=true;
+}
+function csFrame(t){
+  const dt=Math.min(.05,(t-csT)/1000);csT=t;
+  cs.pa=myRole==='a'?my:srv.pa;cs.pb=myRole==='b'?my:srv.pb;
+  if(srv.st==='play'&&!srv.pz&&csWasPlay){cs.stage='play';cs.pause=0;cs.step(dt,t,null,null)}
+  gs={m:srv.m,px:cs.x,py:cs.y,pa:cs.pa,pb:cs.pb,sa:srv.sa,sb:srv.sb,st:srv.st,cd:srv.cd,sp:cs.sp,h:cs.hits,w:cs.walls};
+}
 function clientMsg(d){
   if(d.t==='err'){say(d.msg);return}
-  if(d.t==='lobby'){role='client';say('');players=d.players}
+  if(d.t==='lobby'){role='client';say('');players=d.players;startPing()}
   if(d.t==='game'){game=d.game;results=d.results||{}}
-  if(d.t==='s'){if(cur&&d.m===cur.id)gs=d}
+  if(d.t==='s'){if(cur&&d.m===cur.id)onSrv(d)}
+  if(d.t==='pn'){const r=performance.now()-d.c;if(r>=0&&r<3000){rtt=rtt?rtt*.7+r*.3:r;owd=Math.min(.3,rtt/2000)}return}
   if(d.t==='live')live=d.live;
   render();
 }
@@ -538,7 +567,10 @@ function onConn(c){
         if(players.length>=MAXN){send(c,{t:'err',msg:'정원('+MAXN+'명)이 찼어요.'});return}
         players.push(n)}
       c._name=n;conns[n]=c;send(c,{t:'game',game,results});bLobby();
-    }else if(d.t==='p'&&c._name){ready[c._name]=true;inputs[c._name]=d.y*H}
+    }else if(d.t==='pg'&&c._name){rttOf[c._name]=d.r||0;send(c,{t:'pn',c:d.c})}
+    else if(d.t==='p'&&c._name){const n=c._name,now=performance.now(),y=d.y*H,o=pin[n];let v=0;
+      if(o){const dp=(now-o.t)/1000;v=dp>.004?.5*o.v+.5*((y-o.y)/dp):o.v}
+      pin[n]={y,t:now,v};ready[n]=true;inputs[n]=y}
   });
   c.on('close',()=>{if(c._name&&conns[c._name]===c){delete conns[c._name];if(!game){players=players.filter(x=>x!==c._name);bLobby()}}});
 }
@@ -556,6 +588,8 @@ function finish(id,winner,sa,sb){
   if(game.matches.every(m=>results[m.id])){game=advance(game,results);if(game.phase==='play')makeSims()}
   bGame();
 }
+const pin={},rttOf={};
+function ext(n,t){const o=pin[n];if(!o)return inputs[n];if((t-o.t)>70)return o.y;return clamp(o.y+o.v*Math.min(.25,(rttOf[n]||0)/2000)*.8)}
 function hostLoop(t){
   requestAnimationFrame(hostLoop);
   const dt=Math.min(.05,(t-hl)/1000);hl=t;
@@ -563,10 +597,11 @@ function hostLoop(t){
   for(const id of Object.keys(sims)){
     const s=sims[id];if(!s)continue;
     if(s.stage==='wait'&&rd(s.a)&&rd(s.b)){s.stage='count';s.cd=t+3000}
-    const w=s.step(dt,t,s.a===me?my:inputs[s.a],s.b===me?my:inputs[s.b]);
+    const w=s.step(dt,t,s.a===me?my:ext(s.a,t),s.b===me?my:ext(s.b,t));
     const st=s.state(t);live[id]={sa:st.sa,sb:st.sb};
     if(s.a===me||s.b===me)gs=st;
-    if(t-lastNet>50){send(conns[s.a],{t:'s',...st});send(conns[s.b],{t:'s',...st})}
+    const key=st.sa+'|'+st.sb+'|'+st.h+'|'+st.w+'|'+st.st+'|'+st.pz;
+    if(t-(s._ls||0)>=30||key!==s._lk){s._ls=t;s._lk=key;send(conns[s.a],{t:'s',...st});send(conns[s.b],{t:'s',...st})}
     if(w>=0){send(conns[s.a],{t:'s',...st});send(conns[s.b],{t:'s',...st});finish(id,w===0?s.a:s.b,s.sc[0],s.sc[1])}
   }
   if(t-lastNet>50)lastNet=t;
@@ -596,9 +631,10 @@ function startMatch(m){
   $('mh').textContent=matchLabel(m,game)+' · '+m.a+' vs '+m.b;
   $('mi').textContent='아래 휠을 좌우로 밀어 내 패들(아래쪽) 움직이기';
   $('pb').classList.add('hide');cancelAnimationFrame(drawRaf);drawRaf=requestAnimationFrame(drawLoop);
-  if(role==='client')hb=setInterval(()=>send(hostConn,{t:'p',y:my/H}),40);
+  resetPredict();
+  if(role==='client'){let lp=-9,lt=0;hb=setInterval(()=>{const n=performance.now();if(Math.abs(my-lp)>.4||n-lt>250){lp=my;lt=n;send(hostConn,{t:'p',y:my/H})}},25)}
 }
-function stopMatch(){clearInterval(hb);cancelAnimationFrame(drawRaf);cur=null}
+function stopMatch(){clearInterval(hb);resetPredict();cancelAnimationFrame(drawRaf);cur=null}
 function renderBoard(){
   if(!game||$('board').classList.contains('hide'))return;
   const t=$('bt');t.textContent='';
