@@ -77,10 +77,10 @@ window.addEventListener('error',function(e){var d=document.getElementById('err')
   <div id="bm" class="card"></div>
   <button id="bx" class="s sm hide">처음으로(로비) — 방장</button>
 </section>
-<div class="mut" style="text-align:center;margin-top:14px">v8 · 🎄</div>
+<div class="mut" style="text-align:center;margin-top:14px">v9 · 🎄</div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js" crossorigin="anonymous"></script>
 <script>
 document.getElementById('boot').style.display='none';
 const MAXN=10,MINN=2,WIN=5,W=600,H=400,PH=84,PW=14,R=11,BASE=320,GROW=1.03,CAP=1000;
@@ -347,18 +347,128 @@ $('bp').onclick=startPractice;$('bpl').onclick=startPractice;$('pa').onclick=sta
 let role=null,peer=null,hostConn=null,conns={},inputs={},ready={},sims={},me=null,roomCode='';
 let players=[],game=null,results={},live={},cur=null,hb=0,hl=0,lastNet=0,lastLive=0;
 var roomTo;
-const hasPeer=()=>typeof Peer!=='undefined';
-const TU='openrelayproject';
-const PO={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},
- {urls:'turn:openrelay.metered.ca:80',username:TU,credential:TU},
- {urls:'turn:openrelay.metered.ca:443',username:TU,credential:TU},
- {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:TU,credential:TU},
- {urls:'turns:openrelay.metered.ca:443?transport=tcp',username:TU,credential:TU}],iceCandidatePoolSize:4}};
+const hasPeer=()=>typeof mqtt!=='undefined';
+/* ===== MQTT 중계 방식 (P2P 대체) : 방장/참가자 모두 공개 MQTT 서버 3곳을 거쳐 통신 → LTE/와이파이 상관없이 동작 ===== */
+const XB=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
+const XT='xmaspong8/';
+const rid=n=>Math.random().toString(36).slice(2,2+n);
+class Em{constructor(){this.ev={}}on(e,f){(this.ev[e]=this.ev[e]||[]).push(f);return this}emit(e,a){(this.ev[e]||[]).slice().forEach(f=>{try{f(a)}catch(x){console.error(x)}})}}
+class Conn extends Em{
+  constructor(){super();this.open=false;this._tx=null;this._cl=null}
+  send(m){if(this.open&&this._tx)this._tx(m)}
+  _close(){if(!this.open)return;this.open=false;this.emit('close')}
+  close(){try{this._cl&&this._cl()}catch(e){}this._close()}
+}
+class Peer extends Em{
+  constructor(id){
+    super();this.destroyed=false;this.links=[];this.conns={};this._cn=null;
+    if(id){this.isHost=true;this.code=id.replace('xmaspong-','');setTimeout(()=>this._host(),0)}
+    else{this.isHost=false;this.cid=rid(8);setTimeout(()=>this.emit('open'),0)}
+  }
+  reconnect(){}
+  _pub(L,topic,obj){try{if(L&&L.up)L.c.publish(topic,JSON.stringify(obj),{qos:0})}catch(e){}}
+  /* ---------- 방장 ---------- */
+  _host(){
+    const T=XT+this.code,hid=rid(6);let started=false,taken=false,decided=false;
+    XB.forEach((url,i)=>{
+      let c;
+      try{c=mqtt.connect(url,{clientId:'xph'+hid+i,keepalive:20,reconnectPeriod:2000,connectTimeout:8000,clean:true,will:{topic:T+'/host',payload:'off',retain:true,qos:0}})}catch(e){return}
+      const L={url,c,up:false,first:true};this.links.push(L);
+      c.on('connect',()=>{
+        const wasDown=!this.links.some(l=>l.up);
+        L.up=true;
+        if(L.first){
+          L.first=false;c.subscribe([T+'/host',T+'/h']);
+          if(!decided){decided=true;setTimeout(()=>{
+            if(this.destroyed)return;
+            if(taken){this.emit('error',{type:'unavailable-id'});return}
+            started=true;this.links.forEach(l=>{if(l.up)l.c.publish(T+'/host','on',{retain:true,qos:0})});
+            this.emit('open')},900)}
+          else if(started)c.publish(T+'/host','on',{retain:true,qos:0});
+        }else{
+          if(started)c.publish(T+'/host','on',{retain:true,qos:0});
+          if(wasDown)this.emit('reconnected');
+        }
+      });
+      const down=()=>{L.up=false;if(started&&!this.destroyed&&!this.links.some(l=>l.up))this.emit('disconnected')};
+      c.on('close',down);c.on('offline',down);c.on('error',()=>{});
+      c.on('message',(topic,buf)=>{
+        if(topic===T+'/host'){if(!started&&buf.toString()==='on')taken=true;return}
+        if(!started)return;
+        let m;try{m=JSON.parse(buf.toString())}catch(e){return}
+        if(!m||!m.f)return;const f=m.f;let cn=this.conns[f];
+        if(m.k==='hi'){
+          if(!cn||!cn.open){
+            cn=new Conn();cn.open=true;cn._f=f;cn._link=L;this.conns[f]=cn;
+            cn._tx=d=>this._pub(cn._link,T+'/c/'+f,{k:'d',d});
+            cn._cl=()=>this._pub(cn._link,T+'/c/'+f,{k:'bye'});
+            this._pub(L,T+'/c/'+f,{k:'ack'});
+            this.emit('connection',cn);
+          }else this._pub(L,T+'/c/'+f,{k:'ack'});
+        }else if(m.k==='use'){if(cn)cn._link=L}
+        else if(m.k==='d'){if(cn&&cn.open){cn._link=L;cn.emit('data',m.d)}}
+        else if(m.k==='bye'){if(cn&&cn._link===L){cn._close();delete this.conns[f]}}
+      });
+    });
+    setTimeout(()=>{if(!this.destroyed&&!started&&!this.links.some(l=>l.up))this.emit('error',{type:'network'})},10000);
+  }
+  /* ---------- 참가자 ---------- */
+  connect(id){
+    const code=id.replace('xmaspong-',''),T=XT+code,cn=new Conn(),cid=this.cid;
+    let won=null,fin=false;const links=[];this.links=links;this._cn=cn;
+    const fail=type=>{if(fin||won)return;fin=true;links.forEach(l=>{clearInterval(l.hi);try{l.c.end()}catch(e){}});this.emit('error',{type})};
+    XB.forEach((url,i)=>{
+      let c;
+      try{c=mqtt.connect(url,{clientId:'xpc'+cid+i,keepalive:20,reconnectPeriod:0,connectTimeout:8000,clean:true,will:{topic:T+'/h',payload:JSON.stringify({f:cid,k:'bye'}),qos:0}})}catch(e){return}
+      const L={url,c,up:false,dead:false,everUp:false,hi:null};links.push(L);
+      c.on('connect',()=>{
+        L.up=true;L.everUp=true;
+        c.subscribe([T+'/c/'+cid,T+'/host'],err=>{
+          if(err||fin||won)return;
+          const hi=()=>{if(!won&&!fin&&L.up)c.publish(T+'/h',JSON.stringify({f:cid,k:'hi'}))};
+          hi();L.hi=setInterval(hi,1500);
+        });
+      });
+      c.on('message',(topic,buf)=>{
+        if(topic===T+'/host'){if(won===L&&buf.toString()==='off')cn._close();return}
+        let m;try{m=JSON.parse(buf.toString())}catch(e){return}
+        if(m.k==='ack'&&!won&&!fin){
+          won=L;links.forEach(l=>{clearInterval(l.hi);if(l!==L){try{l.c.end()}catch(e){}}});
+          c.publish(T+'/h',JSON.stringify({f:cid,k:'use'}));
+          cn._tx=d=>{if(L.up)c.publish(T+'/h',JSON.stringify({f:cid,k:'d',d}))};
+          cn._cl=()=>{try{c.publish(T+'/h',JSON.stringify({f:cid,k:'bye'}));c.end()}catch(e){}};
+          cn.open=true;cn.emit('open');
+        }else if(won===L){
+          if(m.k==='d')cn.emit('data',m.d);
+          else if(m.k==='bye')cn._close();
+        }
+      });
+      const dead=()=>{L.up=false;L.dead=true;if(won===L)cn._close();else if(!won&&!fin&&links.length===XB.length&&links.every(l=>l.dead)&&!links.some(l=>l.everUp))fail('network')};
+      c.on('close',dead);c.on('error',()=>{});
+    });
+    setTimeout(()=>fail(links.some(l=>l.everUp)?'peer-unavailable':'network'),10000);
+    return cn;
+  }
+  destroy(){
+    if(this.destroyed)return;this.destroyed=true;
+    if(this.isHost){
+      const T=XT+this.code;
+      Object.values(this.conns).forEach(cn=>{try{cn.close()}catch(e){}});
+      this.links.forEach(L=>{try{if(L.up)L.c.publish(T+'/host','off',{retain:true,qos:0})}catch(e){}});
+      setTimeout(()=>this.links.forEach(L=>{try{L.c.end()}catch(e){}}),300);
+    }else{
+      try{this._cn&&this._cn.close()}catch(e){}
+      this.links.forEach(L=>{clearInterval(L.hi);try{L.c.end()}catch(e){}});
+    }
+  }
+}
+
+const PO={};
 const ERRHINT=' — https 주소를 크롬/사파리로 직접 열어야 해요 (카톡 안에서는 안 돼요).';
 
 $('bh').onclick=()=>{
   const n=$('nm').value.trim();if(!n)return say('이름을 입력하세요');if(!hasPeer())return say('인터넷 연결을 확인하세요');
-  me=n;try{localStorage.setItem('pongname',n)}catch(e){}say('방 만드는 중… (최대 10초)');clearTimeout(roomTo);roomTo=setTimeout(()=>{if(role!=='host')say('방을 만들지 못했어요. 연결 서버 응답이 없어요. 와이파이↔데이터를 바꾸고, 크롬/사파리로 연 건지 확인한 뒤 새로고침해서 다시 눌러보세요.')},12000);makeRoom();
+  me=n;try{localStorage.setItem('pongname',n)}catch(e){}say('방 만드는 중… (최대 10초)');clearTimeout(roomTo);roomTo=setTimeout(()=>{if(role!=='host')say('방을 만들지 못했어요. 인터넷 연결을 확인하고 새로고침해서 다시 눌러보세요.')},12000);makeRoom();
 };
 function makeRoom(){
   roomCode=String(Math.floor(1000+Math.random()*9000));
@@ -366,7 +476,7 @@ function makeRoom(){
   peer.on('open',()=>{role='host';players=[me];$('code').textContent=roomCode;$('inv').classList.remove('hide');say('');hl=performance.now();requestAnimationFrame(hostLoop);render()});
   peer.on('connection',onConn);
   peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();makeRoom()}else say('연결 오류: '+e.type+' '+(e.message||''))});
-  peer.on('disconnected',()=>{say('연결 서버와 끊겼어요. 재연결 중…');try{peer.reconnect()}catch(e){}});
+  peer.on('disconnected',()=>say('연결 서버와 끊겼어요. 자동으로 다시 연결 중…'));peer.on('reconnected',()=>say(''));
 }
 $('bj').onclick=()=>{
   const n=$('nm').value.trim(),c=$('rc').value.trim();
@@ -385,11 +495,11 @@ function joinRoom(n,c,tries){
     else say(why)
   };
   try{peer=new Peer(undefined,PO)}catch(e){say('연결 오류: '+e.message+ERRHINT);return}
-  pto=setTimeout(()=>retry('연결 서버에 접속하지 못했어요. 인터넷을 확인하고 와이파이↔데이터를 바꿔서 새로고침 후 다시 해보세요.'),12000);
+  pto=setTimeout(()=>retry('인터넷에 연결하지 못했어요. 인터넷 상태를 확인하고 새로고침 후 다시 해보세요.'),12000);
   peer.on('open',()=>{
     clearTimeout(pto);
     hostConn=peer.connect('xmaspong-'+c,{reliable:true});
-    to=setTimeout(()=>retry('방장과 연결하지 못했어요. 방 번호가 맞다면 네트워크 문제예요 — 와이파이↔데이터를 바꾸고, 크롬/사파리로 연 건지 확인해 주세요.'),20000);
+    to=setTimeout(()=>retry('방장과 연결하지 못했어요. 방 번호가 맞는지, 방장이 화면을 켠 채 방 화면에 있는지 확인하세요.'),20000);
     hostConn.on('open',()=>{done=true;clearTimeout(to);hostConn.send({t:'join',name:n})});
     hostConn.on('data',clientMsg);
     hostConn.on('error',e=>retry('연결 오류: '+(e.type||e.message||'')));
@@ -486,7 +596,7 @@ function startMatch(m){
   $('mh').textContent=matchLabel(m,game)+' · '+m.a+' vs '+m.b;
   $('mi').textContent='아래 휠을 좌우로 밀어 내 패들(아래쪽) 움직이기';
   $('pb').classList.add('hide');cancelAnimationFrame(drawRaf);drawRaf=requestAnimationFrame(drawLoop);
-  if(role==='client')hb=setInterval(()=>send(hostConn,{t:'p',y:my/H}),33);
+  if(role==='client')hb=setInterval(()=>send(hostConn,{t:'p',y:my/H}),40);
 }
 function stopMatch(){clearInterval(hb);cancelAnimationFrame(drawRaf);cur=null}
 function renderBoard(){
